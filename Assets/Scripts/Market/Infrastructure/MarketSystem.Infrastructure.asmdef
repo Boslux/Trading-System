@@ -1,0 +1,17 @@
+{
+    "name": "MarketSystem.Infrastructure",
+    "rootNamespace": "MarketSystem.Infrastructure",
+    "references": [
+        "MarketSystem.Application",
+        "MarketSystem.Domain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

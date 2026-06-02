@@ -1,0 +1,18 @@
+{
+    "name": "MarketSystem.UnityIntegration",
+    "rootNamespace": "MarketSystem.UnityIntegration",
+    "references": [
+        "MarketSystem.Application",
+        "MarketSystem.Domain",
+        "MarketSystem.Infrastructure"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
