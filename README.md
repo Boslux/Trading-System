@@ -1,5 +1,62 @@
 # Market System
 
+A layered, extensible trading and economy system for Unity games. The core business rules are independent of Unity; engine-specific code handles scene, ScriptableObject and UI integration.
+
+## Features
+
+- Centralized wallet and inventory management
+- Buy/sell operations with stock, balance and capacity validation
+- Dynamic pricing based on scarcity and overstock
+- Configurable economy rules and unlimited-stock listings
+- Events for UI updates, transaction results and errors
+- Replaceable persistence and pricing implementations
+
+## Architecture
+
+| Layer | Responsibility |
+| --- | --- |
+| Domain | Currency, item definitions, inventory entries, market listings and transaction results |
+| Application | `TradeService`, `DynamicPriceService`, `WalletService` and interfaces |
+| Infrastructure | In-memory wallet, inventory and market catalog implementations |
+| UnityIntegration | ScriptableObject assets, `UnityMarketContext`, HUD and item-row binders |
+
+## Getting started
+
+1. Place the market source files in your Unity project's `Assets/Scripts/Market` directory.
+2. Create item assets via **Create > Market > Market Item** and assign IDs, prices, stack limits and trading permissions.
+3. Create a catalog using **Create > Market > Market Catalog**, configuring starting money, inventory capacity, economy settings and stock.
+4. Add `UnityMarketContext` to a GameObject and assign the catalog.
+5. Connect `MarketHudBinder` and `MarketItemRowBinder` to your UI as needed.
+
+## Transaction flow
+
+A purchase validates the item, market stock, inventory capacity and wallet balance before updating money, stock and inventory. A sale validates the player's inventory before transferring items and crediting the wallet. Failed transactions preserve the original balances according to the documented design.
+
+```csharp
+var result = market.Buy("wood", 3);
+if (!result.IsSuccess)
+    Debug.Log(result.Error);
+```
+
+## Pricing and extension points
+
+`DynamicPriceService` uses base prices, buy/sell multipliers, scarcity and overstock adjustments. Implement `IPriceService` to customize price policies. Replace `IWallet`, `IInventory` and `IMarketCatalog` implementations to integrate persistence or external services without changing application logic.
+
+## Validation
+
+The original project documentation reports a .NET console smoke test: starting balance 100, initial stock 10, buy price 10 and sell price 5. Buying three units and selling one gives:
+
+```text
+buy=True sell=True balance=73 stock=8 inv=2
+```
+
+Unity Editor validation is still required. See the original Turkish documentation below for detailed setup and event descriptions.
+
+---
+
+## Türkçe dokümantasyon
+
+
 Unity oyunlari icin katmanli, test edilebilir ve kolay genisletilebilir bir ticaret sistemi.
 
 Bu paket oyuncu parasi, envanter, market stogu, alis-satis islemleri ve basit ekonomi kurallarini birbirinden ayrilmis katmanlarla yonetir. Is kurallari Unity'ye bagli degildir; Unity tarafindaki dosyalar sadece sahne, ScriptableObject ve UI baglantilarini kurar.
